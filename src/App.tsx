@@ -161,10 +161,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F5F3] text-[#0F172A]">
+    <div className="min-h-screen text-[#0F172A]">
       <Header epc={epc} onExportPdf={handleExportPdf} isExporting={isExporting} />
 
-      <main className="mx-auto max-w-[1380px] px-5 py-5 sm:px-8">
+      <main className="mx-auto max-w-[1400px] px-5 py-5 sm:px-8">
         <ScenarioPresets
           activePresetId={activePresetId}
           onSelectPreset={handleSelectPreset}

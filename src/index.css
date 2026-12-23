@@ -3,7 +3,9 @@
 @layer base {
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #F5F5F3;
+    background-color: #F6F6F4;
+    background-image: radial-gradient(rgba(15, 23, 42, 0.075) 1px, transparent 1px);
+    background-size: 22px 22px;
     color: #0F172A;
   }
 
@@ -18,14 +20,25 @@
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Tactile card surface with subtle top inner highlight */
+/* Tactile light surface with subtle inner highlight (rareui / obsidianui light) */
 .surface-card {
   background-color: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.09);
+  border: 1px solid rgba(15, 23, 42, 0.085);
   box-shadow:
     0 1px 2px rgba(15, 23, 42, 0.03),
-    0 6px 18px -6px rgba(15, 23, 42, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    0 8px 24px -10px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Obsidian dark focal surface for primary verdict contrast */
+.obsidian-card {
+  background:
+    radial-gradient(420px circle at 92% -10%, rgba(229, 149, 0, 0.16), transparent 60%),
+    linear-gradient(155deg, #0D1F38 0%, #071324 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 14px 32px -12px rgba(7, 19, 36, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* Crisp architectural range slider */
@@ -48,21 +61,36 @@ input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   width: 16px;
   height: 16px;
-  border-radius: 4px;
+  border-radius: 5px;
   background: #0B2545;
   border: 2px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(11, 37, 69, 0.35);
+  box-shadow: 0 1px 5px rgba(11, 37, 69, 0.35);
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.15s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
   background: #E59500;
-  transform: scale(1.12);
+  transform: scale(1.14);
 }
 
 input[type="range"]::-webkit-slider-thumb:active {
-  transform: scale(0.96);
+  transform: scale(0.94);
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: riseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes toastIn {
