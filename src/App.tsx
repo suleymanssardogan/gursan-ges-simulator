@@ -15,8 +15,7 @@ import { Header } from './components/Header';
 import { ScenarioPresets, ScenarioPreset } from './components/ScenarioPresets';
 import { SimulatorForm } from './components/SimulatorForm';
 import { KpiCards } from './components/KpiCards';
-import { ChartsSection } from './components/ChartsSection';
-import { RoofVisualizer } from './components/RoofVisualizer';
+import { DetailsWorkspace } from './components/DetailsWorkspace';
 import { MethodologyFooter } from './components/MethodologyFooter';
 import { PdfQuoteTemplate } from './components/PdfQuoteTemplate';
 
@@ -249,8 +248,7 @@ export default function App() {
 
           <section className="space-y-4 lg:col-span-8 xl:col-span-9">
             <KpiCards result={result} panel={selectedPanel} />
-            <ChartsSection result={result} city={selectedCity} />
-            <RoofVisualizer
+            <DetailsWorkspace
               result={result}
               panel={selectedPanel}
               city={selectedCity}
